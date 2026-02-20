@@ -1,0 +1,118 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details Form</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: url("{% static 'guest/img/c1.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+        .container {
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .form-label {
+            font-weight: bold;
+        }
+        .btn-custom {
+            background-color: #28a745;
+            color: white;
+        }
+        .btn-custom:hover {
+            background-color: #218838;
+        }
+    </style>
+    <script>
+        function validateInput(event) {
+            const input = event.target;
+            const value = input.value;
+            const isValid = /^\d*\.?\d*$/.test(value);
+
+            if (!isValid) {
+                input.value = value.slice(0, -1);
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h2 class="text-center">Student Details Form</h2>
+        <form method="POST" action="{% url 'save_student_details' %}">
+            {% csrf_token %}
+            
+            <!-- Common Input Fields with Validation -->
+            <div class="mb-3">
+                <label class="form-label">Daily Travel Distance (km):</label>
+                <input type="text" name="daily_travel_distance_km" class="form-control" oninput="validateInput(event)">
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label">Screen Time (hours/day):</label>
+                <input type="text" name="screen_time_hours_per_day" class="form-control" oninput="validateInput(event)">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Number of Devices Owned:</label>
+                <input type="text" name="num_devices_owned" class="form-control" oninput="validateInput(event)">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Snacks Frequency (per week):</label>
+                <input type="text" name="snacks_frequency_per_week" class="form-control" oninput="validateInput(event)">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Notebook Pages Used (per month):</label>
+                <input type="text" name="notebook_pages_used_per_month" class="form-control" oninput="validateInput(event)">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Printouts Taken (per month):</label>
+                <input type="text" name="printing_frequency_per_month" class="form-control" oninput="validateInput(event)">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Sports Activity (hours/week):</label>
+                <input type="text" name="sports_activity_hours_per_week" class="form-control" oninput="validateInput(event)">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Lab Hours (per week):</label>
+                <input type="text" name="lab_hours_per_week" class="form-control" oninput="validateInput(event)">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Lunch Waste (kg/week):</label>
+                <input type="text" name="lunch_waste_per_week_kg" class="form-control" oninput="validateInput(event)">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Plastic Bottles Used (per week):</label>
+                <input type="text" name="plastic_bottle_usage_per_week" class="form-control" oninput="validateInput(event)">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Eco Badge Points:</label>
+                <input type="text" name="eco_badge_points" class="form-control" oninput="validateInput(event)">
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-custom">Submit</button><br>
+                <a href="{% url 'userhome' %}" class="btn btn-secondary mt-3">Back to Home</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

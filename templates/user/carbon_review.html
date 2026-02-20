@@ -1,0 +1,134 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Review</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2, h3 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #3498db;
+            color: white;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background: #2ecc71;
+            color: white;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Carbon Footprint Review</h2>
+
+        {% if error %}
+            <p>{{ error }}</p>
+        {% else %}
+            <h3>Your Data</h3>
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Value</th>
+                </tr>
+                <tr>
+                    <td>Food Waste</td>
+                    <td>{{ user.food_waste }} kg/week</td>
+                </tr>
+                <tr>
+                    <td>Electricity Usage</td>
+                    <td>{{ user.electricity_usage }} kWh</td>
+                </tr>
+                <tr>
+                    <td>Water Usage</td>
+                    <td>{{ user.water_usage }} liters/day</td>
+                </tr>
+                <tr>
+                    <td>Plastic Waste</td>
+                    <td>{{ user.plastic_waste }} kg/month</td>
+                </tr>
+                <tr>
+                    <td>Travel Frequency</td>
+                    <td>{{ user.travel_frequency }}</td>
+                </tr>
+                <tr>
+                    <td>Recycling Habit</td>
+                    <td>{{ user.recycling_habit }}</td>
+                </tr>
+                <tr>
+                    <td>Solar Panel Installed</td>
+                    <td>{{ user.solar_panel_installed|yesno:"Yes,No" }}</td>
+                </tr>
+            </table>
+
+            <h3>Excess Consumption</h3>
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Excess</th>
+                </tr>
+                <tr>
+                    <td>Food Waste</td>
+                    <td>{{ excess.food_waste_excess }} kg</td>
+                </tr>
+                <tr>
+                    <td>Electricity Usage</td>
+                    <td>{{ excess.electricity_excess }} kWh</td>
+                </tr>
+                <tr>
+                    <td>Water Usage</td>
+                    <td>{{ excess.water_excess }} liters</td>
+                </tr>
+                <tr>
+                    <td>Plastic Waste</td>
+                    <td>{{ excess.plastic_excess }} kg</td>
+                </tr>
+            </table>
+
+            <h3>Recommendations</h3>
+            <ul>
+                {% for tip in tips %}
+                    <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

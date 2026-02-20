@@ -1,0 +1,124 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Form</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 50px;
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        input, select {
+            border-radius: 8px !important;
+            padding: 10px;
+        }
+
+        .btn-custom {
+            background: #ff6f61;
+            color: white;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-custom:hover {
+            background: #e63c33;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Enter Additional Details</h2>
+        <form method="POST">
+            {% csrf_token %}
+            
+            <label for="food_waste">Food Waste (kg/week):</label>
+            <input type="number" name="food_waste" class="form-control" step="0.1" required>
+
+            <label for="travel_frequency">Travel Frequency:</label>
+            <select name="travel_frequency" class="form-select">
+                <option value="Rarely">Rarely</option>
+                <option value="Occasionally">Occasionally</option>
+                <option value="Frequent">Frequent</option>
+            </select>
+
+            <label for="energy_source">Energy Source:</label>
+            <select name="energy_source" class="form-select">
+                <option value="Renewable">Renewable</option>
+                <option value="Non-Renewable">Non-Renewable</option>
+                <option value="Mixed">Mixed</option>
+            </select>
+
+            <label for="electricity_usage">Electricity Usage (kWh):</label>
+            <input type="number" name="electricity_usage" class="form-control" step="0.1" required>
+
+            <label for="water_usage">Water Usage (liters/day):</label>
+            <input type="number" name="water_usage" class="form-control" step="0.1" required>
+
+            <label for="plastic_waste">Plastic Waste (kg/month):</label>
+            <input type="number" name="plastic_waste" class="form-control" step="0.1" required>
+
+            <label for="compost_usage">Compost Usage:</label>
+            <select name="compost_usage" class="form-select">
+                <option value="Never">Never</option>
+                <option value="Sometimes">Sometimes</option>
+                <option value="Always">Always</option>
+            </select>
+
+            <label for="recycling_habit">Recycling Habit:</label>
+            <select name="recycling_habit" class="form-select">
+                <option value="None">No Recycling</option>
+                <option value="Some">Some Recycling</option>
+                <option value="Full">Regularly Recycle Everything</option>
+            </select>
+
+            <div class="form-check mt-3">
+                <input type="checkbox" class="form-check-input" name="solar_panel">
+                <label class="form-check-label" for="solar_panel">Do you have solar panels?</label>
+            </div>
+
+            <button type="submit" class="btn btn-custom mt-4">Submit</button>
+        </form>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

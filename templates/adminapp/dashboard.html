@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        .logout-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: red;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .logout-btn:hover {
+            background-color: darkred;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the Admin Dashboard</h1>
+    <p>This is the admin panel.</p>
+
+    {% if request.session.username %}
+        <p>Logged in as: <strong>{{ request.session.username }}</strong> (Admin)</p>
+    {% else %}
+        <p>Error: Unauthorized Access.</p>
+    {% endif %}
+
+    <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+</body>
+</html>

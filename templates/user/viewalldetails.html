@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Details</title>
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<style>
+body {
+    background: url("{% static 'img/c2.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+.container {
+    margin-top: 50px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+}
+.section-title {
+    font-size: 1.5rem;
+    border-bottom: 2px solid #fff;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2 class="text-center">All User Details</h2>
+<!-- Personal Information -->
+<div class="mb-4">
+<h3 class="section-title">Personal Information</h3>
+<p><strong>Name:</strong> {{ user.full_name }}</p>
+<p><strong>Email:</strong> {{ user.login.email }}</p>
+<p><strong>Phone:</strong> {{ user.phone|default:"Not Provided" }}</p>
+<p><strong>Address:</strong> {{ user.address|default:"Not Provided"}}</p>
+<p><strong>Country:</strong> {{ user.country }}</p>
+</div>
+<!-- Carbon Footprint Factors -->
+<div class="mb-4">
+<h3 class="section-title">Carbon Footprint Details</h3>
+<p><strong>Food Waste:</strong> {{ user.food_waste_kg_per_week }}kg/week</p>
+<p><strong>Electricity Usage:</strong> {{ user.electricity_usage_kwh }} kWh</p>
+<p><strong>Water Usage:</strong> {{ user.water_usage_liters_per_day }}
+liters/day</p>
+<p><strong>Plastic Waste:</strong> {{ user.plastic_waste_kg_per_month }} kg/month</p>
+<p><strong>Travel Frequency:</strong> {{ user.travel_frequency }}</p>
+<p><strong>Energy Source:</strong> {{ user.energy_source }}</p>
+<p><strong>Compost Usage:</strong> {{ user.compost_usage }}</p>
+<p><strong>Recycling Habit:</strong> {{ user.recycling_habit }}</p>
+<p><strong>Solar Panels:</strong> {{user.solar_panel_installed|yesno:"Yes,No" }}</p>
+</div>
+<div class="text-center">
+<a href="{% url 'calculate_carbon' %}" class="btn btn-primary">Calculate Carbon Footprint</a>
+<a href="{% url 'userhome' %}" class="btn btn-secondary">Back to Home</a>
+</div>
+</div>
+</body>
+</html>
